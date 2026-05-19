@@ -1,0 +1,1264 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mrs. Farlee's ELA Classroom Hub | Books, Movies & Gamified Literacy</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome for cinematic, literary, and gaming icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts: Inter & Fredoka for friendly yet clean reading experience -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Fredoka', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            // Professional slate-to-midnight blues
+                            blue: {
+                                50: '#f0f5ff',
+                                100: '#e0ebff',
+                                200: '#c3d7ff',
+                                500: '#3b82f6',
+                                600: '#2563eb',
+                                750: '#1d4ed8',
+                                800: '#1e3a8a',
+                                900: '#0f172a',
+                                950: '#030712'
+                            },
+                            // Creative and cinematic purples
+                            purple: {
+                                50: '#faf5ff',
+                                100: '#f3e8ff',
+                                500: '#a855f7',
+                                600: '#9333ea',
+                                700: '#7c3aed',
+                                800: '#6b21a8',
+                                900: '#4c1d95'
+                            },
+                            // Vibrant growth and gaming greens
+                            green: {
+                                50: '#ecfdf5',
+                                100: '#d1fae5',
+                                400: '#34d399',
+                                500: '#10b981',
+                                600: '#059669',
+                                700: '#047857',
+                                800: '#065f46',
+                                900: '#022c22'
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .custom-glass {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(12px);
+        }
+        .glow-hover:hover {
+            box-shadow: 0 15px 30px -5px rgba(124, 58, 237, 0.2);
+            transform: translateY(-3px);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .text-glow {
+            text-shadow: 0 0 10px rgba(168, 85, 247, 0.3);
+        }
+    </style>
+</head>
+<body class="bg-gradient-to-tr from-brand-blue-50/50 via-white to-brand-green-50/30 text-gray-800 font-sans min-h-screen flex flex-col antialiased selection:bg-brand-purple-100 selection:text-brand-purple-900">
+
+    <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-brand-blue-100 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <div class="flex items-center gap-3">
+                    <div class="bg-gradient-to-br from-brand-blue-800 via-brand-purple-700 to-brand-green-600 text-white p-2.5 rounded-2xl shadow-lg shadow-brand-purple-500/10">
+                        <i class="fa-solid fa-film text-xl animate-pulse"></i>
+                    </div>
+                    <div>
+                        <span class="font-display text-2xl font-bold tracking-tight text-brand-blue-900">Room 214 ELA Sanctuary</span>
+                        <div class="flex flex-wrap items-center gap-2 mt-0.5">
+                            <span class="text-[10px] font-bold px-2 py-0.5 bg-brand-blue-100 text-brand-blue-800 rounded-full">M.S. Reading</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 bg-brand-purple-100 text-brand-purple-700 rounded-full">ESL Certified</span>
+                            <span class="text-[10px] font-bold px-2 py-0.5 bg-brand-green-100 text-brand-green-800 rounded-full">Gamer & Bibliophile</span>
+                        </div>
+                    </div>
+                </div>
+                
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden md:flex space-x-1 lg:space-x-2">
+                    <a href="#about" class="px-3.5 py-2 rounded-xl text-gray-600 hover:text-brand-blue-700 hover:bg-brand-blue-50 font-medium transition duration-200 text-sm">About Mrs. Farlee</a>
+                    <a href="#resources" class="px-3.5 py-2 rounded-xl text-gray-600 hover:text-brand-purple-700 hover:bg-brand-purple-50 font-medium transition duration-200 text-sm">Classroom Tools</a>
+                    <a href="#curriculum" class="px-3.5 py-2 rounded-xl text-gray-600 hover:text-brand-green-700 hover:bg-brand-green-50 font-medium transition duration-200 text-sm">Our Curriculum</a>
+                    <a href="#community" class="px-3.5 py-2 rounded-xl text-gray-600 hover:text-brand-purple-700 hover:bg-brand-purple-50 font-medium transition duration-200 text-sm">Joy Board</a>
+                </nav>
+
+                <!-- Utility and Contact Tools -->
+                <div class="hidden lg:flex items-center gap-3">
+                    <button onclick="toggleAccessibilityMenu()" class="p-2 text-gray-500 hover:text-brand-purple-700 rounded-full hover:bg-brand-purple-50 transition" title="Accessibility Settings">
+                        <i class="fa-solid fa-circle-half-stroke text-xl"></i>
+                    </button>
+                    <a href="#contact-footer" class="bg-gradient-to-r from-brand-purple-700 to-brand-blue-700 hover:from-brand-purple-800 hover:to-brand-blue-800 text-white font-display font-medium px-5 py-2.5 rounded-xl shadow-md hover:shadow-lg transition-all text-sm">
+                        Class Connect <i class="fa-solid fa-gamepad ml-1.5"></i>
+                    </a>
+                </div>
+
+                <!-- Mobile Navigation Toggle -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button onclick="toggleAccessibilityMenu()" class="p-2 text-gray-500 hover:text-brand-purple-700 rounded-full hover:bg-brand-purple-50" aria-label="Accessibility options">
+                        <i class="fa-solid fa-circle-half-stroke text-xl"></i>
+                    </button>
+                    <button onclick="toggleMobileMenu()" class="p-2 text-brand-blue-900 hover:bg-brand-blue-50 rounded-xl" aria-label="Toggle navigation menu">
+                        <i id="mobile-menu-icon" class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Drawer Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-brand-blue-100 px-4 pt-2 pb-4 space-y-1 shadow-inner">
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-gray-700 hover:bg-brand-blue-50 hover:text-brand-blue-800 font-medium text-sm"><i class="fa-solid fa-user-tie mr-2 text-brand-blue-500"></i>About Mrs. Farlee</a>
+            <a href="#resources" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-gray-700 hover:bg-brand-purple-50 hover:text-brand-purple-700 font-medium text-sm"><i class="fa-solid fa-cube mr-2 text-brand-purple-500"></i>Classroom Tools</a>
+            <a href="#curriculum" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-gray-700 hover:bg-brand-green-50 hover:text-brand-green-700 font-medium text-sm"><i class="fa-solid fa-book-bookmark mr-2 text-brand-green-600"></i>Our Curriculum</a>
+            <a href="#community" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-gray-700 hover:bg-brand-purple-50 hover:text-brand-purple-700 font-medium text-sm"><i class="fa-solid fa-heart-pulse mr-2 text-brand-purple-600"></i>Joy Board</a>
+            <a href="#contact-footer" onclick="toggleMobileMenu()" class="block text-center mt-3 bg-gradient-to-r from-brand-purple-700 to-brand-blue-800 text-white py-2.5 rounded-xl font-display font-medium text-sm">Class Connect</a>
+        </div>
+    </header>
+
+    <div id="accessibility-menu" class="hidden fixed top-24 right-4 sm:right-8 z-50 w-72 bg-white rounded-2xl shadow-2xl border border-brand-blue-100 p-5">
+        <div class="flex justify-between items-center mb-4 border-b pb-2">
+            <h4 class="font-display font-bold text-brand-blue-900 flex items-center gap-2">
+                <i class="fa-solid fa-sliders text-brand-purple-600"></i> Accessibility Tools
+            </h4>
+            <button onclick="toggleAccessibilityMenu()" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-xmark"></i></button>
+        </div>
+        <div class="space-y-4 text-sm">
+            <div>
+                <span class="block text-gray-600 font-medium mb-1.5">Text Size Controls</span>
+                <div class="grid grid-cols-3 gap-1">
+                    <button onclick="setFontSize('small')" class="py-1 px-2 border border-brand-blue-100 rounded hover:bg-brand-blue-50 text-xs font-normal">Normal</button>
+                    <button onclick="setFontSize('medium')" class="py-1 px-2 border border-brand-blue-100 rounded hover:bg-brand-blue-50 text-sm font-semibold">Large</button>
+                    <button onclick="setFontSize('large')" class="py-1 px-2 border border-brand-blue-100 rounded hover:bg-brand-blue-50 text-base font-bold">X-Large</button>
+                </div>
+            </div>
+            <div>
+                <span class="block text-gray-600 font-medium mb-1.5">Contrast Tweaks</span>
+                <button onclick="toggleHighContrast()" class="w-full py-2 border border-brand-blue-100 rounded hover:bg-brand-blue-50 font-medium flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-circle-half-stroke text-brand-green-600"></i> Maximize Contrast
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <main class="flex-grow">
+        <!-- Hero Section with Books, Movies, and Gaming Accent Graphics -->
+        <section class="relative overflow-hidden bg-gradient-to-br from-brand-blue-950 via-brand-purple-900 to-brand-green-950 py-16 lg:py-24 text-white border-b border-brand-blue-900">
+            <!-- Decorative Ambient Glow Blocks -->
+            <div class="absolute top-10 left-10 w-72 h-72 bg-brand-purple-500/10 rounded-full filter blur-3xl opacity-60"></div>
+            <div class="absolute bottom-10 right-10 w-96 h-96 bg-brand-green-400/15 rounded-full filter blur-3xl opacity-50"></div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Hero Narrative Context -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-brand-purple-900/80 text-brand-purple-100 text-xs font-semibold tracking-wide border border-brand-purple-700/60">
+                            <span class="flex h-2 w-2 rounded-full bg-brand-green-400 animate-ping"></span>
+                            Connecting Books, Movies & Games to Real-World Rhetoric
+                        </div>
+                        <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight leading-tight text-white">
+                            Where literacy is <br>
+                            <span class="bg-gradient-to-r from-brand-green-400 via-brand-purple-400 to-brand-blue-400 bg-clip-text text-transparent text-glow">an active adventure.</span>
+                        </h1>
+                        <p class="text-base sm:text-lg text-brand-blue-100 max-w-2xl mx-auto lg:mx-0 leading-relaxed font-light">
+                            Welcome to 7th Grade Language Arts. Here, we don't just complete isolated tech worksheets. We step away from the screen to debate themes in <span class="italic font-normal text-brand-purple-300">Touching Spirit Bear</span>, analyze the visual storytelling of cinema adaptations, study <span class="italic font-normal text-brand-green-300">The Outsiders</span>, and unpack grammar like an interactive quest!
+                        </p>
+                        
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start pt-2">
+                            <a href="#resources" class="bg-brand-green-600 hover:bg-brand-green-500 text-white font-display font-semibold px-8 py-4 rounded-2xl shadow-lg hover:shadow-xl transition-all text-center flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-circle-play"></i> Run Resource Quests
+                            </a>
+                            <a href="#curriculum" class="bg-white/10 hover:bg-white/20 text-white border border-white/20 font-display font-semibold px-8 py-4 rounded-2xl shadow-sm transition-all text-center flex items-center justify-center gap-2">
+                                <i class="fa-solid fa-gamepad text-brand-purple-300"></i> Year Topics & Novels
+                            </a>
+                        </div>
+                        
+                        <!-- Core Pillars -->
+                        <div class="grid grid-cols-3 gap-4 pt-4 max-w-md mx-auto lg:mx-0 text-left">
+                            <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                <span class="block text-2xl font-display font-bold text-brand-green-400"><i class="fa-solid fa-hands-holding-circle text-lg"></i> Positive</span>
+                                <span class="text-[10px] text-brand-blue-200">Anti-Isolation Space</span>
+                            </div>
+                            <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                <span class="block text-2xl font-display font-bold text-brand-purple-300"><i class="fa-solid fa-shapes text-lg"></i> Visual</span>
+                                <span class="text-[10px] text-brand-blue-200">ESL Scaffolding</span>
+                            </div>
+                            <div class="bg-white/5 p-3 rounded-xl border border-white/5">
+                                <span class="block text-2xl font-display font-bold text-brand-blue-300"><i class="fa-solid fa-wand-magic-sparkles text-lg"></i> Gamified</span>
+                                <span class="text-[10px] text-brand-blue-200">Active Literacy</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Hero Media Card (Mrs. Farlee's Curriculum Canvas) -->
+                    <div class="lg:col-span-5">
+                        <div class="bg-brand-blue-900/90 backdrop-blur-sm p-6 sm:p-8 rounded-3xl shadow-2xl border border-brand-purple-800/50 space-y-6 relative">
+                            <div class="absolute -top-3 -right-3 bg-brand-purple-600 text-white text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider rotate-6">
+                                Novel Showcase
+                            </div>
+                            <h3 class="font-display font-bold text-white text-lg flex items-center gap-2 border-b border-brand-purple-800 pb-3">
+                                <i class="fa-solid fa-clapperboard text-brand-green-400"></i> The Literary Queue
+                            </h3>
+                            
+                            <!-- Literature spotlight list -->
+                            <div class="space-y-3.5">
+                                <div class="flex items-center gap-3.5 p-2 rounded-xl hover:bg-white/5 transition duration-150">
+                                    <div class="w-10 h-10 rounded-lg bg-brand-green-800/80 flex items-center justify-center text-brand-green-300 border border-brand-green-600/30">
+                                        <i class="fa-solid fa-tree text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-display font-bold text-xs text-white">Touching Spirit Bear</h4>
+                                        <p class="text-[10px] text-brand-blue-200 leading-relaxed">Circle justice, nature's lessons, accountability & healing.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3.5 p-2 rounded-xl hover:bg-white/5 transition duration-150">
+                                    <div class="w-10 h-10 rounded-lg bg-brand-purple-800/80 flex items-center justify-center text-brand-purple-300 border border-brand-purple-600/30">
+                                        <i class="fa-solid fa-hat-wizard text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-display font-bold text-xs text-white">Roald Dahl's Imaginative Stories</h4>
+                                        <p class="text-[10px] text-brand-blue-200 leading-relaxed">Analyzing grotesque humor & hyperbole in rich texts.</p>
+                                    </div>
+                                </div>
+                                <div class="flex items-center gap-3.5 p-2 rounded-xl hover:bg-white/5 transition duration-150">
+                                    <div class="w-10 h-10 rounded-lg bg-brand-blue-800/80 flex items-center justify-center text-brand-blue-300 border border-brand-blue-600/30">
+                                        <i class="fa-solid fa-user-group text-lg"></i>
+                                    </div>
+                                    <div>
+                                        <h4 class="font-display font-bold text-xs text-white">The Outsiders</h4>
+                                        <p class="text-[10px] text-brand-blue-200 leading-relaxed">Empathy, sibling loyalty, stereotyping, and characterization.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            
+                            <div class="bg-brand-purple-950/60 p-4 rounded-xl border border-brand-purple-800/50">
+                                <p class="text-xs italic text-brand-blue-100 font-light">
+                                    "When we discover that Ponyboy's conflicts mirror our own, or that Cole Matthews' anger requires a restorative circle, reading shifts from a task to a tool for real life."
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 1: About Mrs. Farlee -->
+        <section id="about" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand-purple-600 font-semibold tracking-wider uppercase text-xs font-display">Who is Mrs. Farlee?</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-blue-900 mt-2">Masters in Reading & ESL-Certified Classroom Architect</h2>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        With an educational foundation built on visual scaffolds, dual-language assets, and active dialogue, Mrs. Farlee bridges language gaps and counters tech-based isolation through real, face-to-face peer collaborations.
+                    </p>
+                </div>
+
+                <!-- Interests & Pedagogical Pillars -->
+                <div class="grid grid-cols-1 lg:grid-cols-3 gap-8 mb-16">
+                    
+                    <!-- Column 1: Her Core Interests (Books, Movies, Games) -->
+                    <div class="bg-gradient-to-br from-brand-blue-50/40 to-white rounded-3xl p-6 border border-brand-blue-100 shadow-sm flex flex-col justify-between group glow-hover">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-blue-800 to-brand-blue-600 text-white flex items-center justify-center text-xl shadow-md">
+                                <i class="fa-solid fa-gamepad"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-brand-blue-900">Books, Movies & Games!</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Language shouldn't be dry. Mrs. Farlee integrates film adaptation comparisons, narrative-based board games, and gamified grammar tasks to inspire students who feel unmotivated by traditional lectures.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-brand-blue-100 mt-6">
+                            <button onclick="togglePhilosophy('hobbies')" class="text-xs font-semibold text-brand-blue-700 hover:text-brand-blue-900 flex items-center gap-1.5">
+                                See Game & Movie Methods <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Column 2: ESL Integration & Reading Mastery -->
+                    <div class="bg-gradient-to-br from-brand-purple-50/40 to-white rounded-3xl p-6 border border-brand-purple-100 shadow-sm flex flex-col justify-between group glow-hover">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-purple-800 to-brand-purple-600 text-white flex items-center justify-center text-xl shadow-md">
+                                <i class="fa-solid fa-language"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-brand-purple-900">Bilingual & ESL Scaffolding</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Native languages are assets, not obstacles. Utilizing visual models, Spanish-English cognates, and strategic pairings, we make complex 7th-grade figurative language accessible to everyone.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-brand-purple-100 mt-6">
+                            <button onclick="togglePhilosophy('esl')" class="text-xs font-semibold text-brand-purple-700 hover:text-brand-purple-900 flex items-center gap-1.5">
+                                See ESL Scaffolding <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Column 3: Anti-Isolation Environment -->
+                    <div class="bg-gradient-to-br from-brand-green-50/40 to-white rounded-3xl p-6 border border-brand-green-100 shadow-sm flex flex-col justify-between group glow-hover">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-brand-green-800 to-brand-green-600 text-white flex items-center justify-center text-xl shadow-md">
+                                <i class="fa-solid fa-users-rectangle"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-brand-green-900">Active Classroom Dialogue</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Screen dependency blocks community bonds. Room 214 implements socratic prompts, face-to-face feedback loops, and peer recognition systems that ensure no student works in isolation.
+                            </p>
+                        </div>
+                        <div class="pt-4 border-t border-brand-green-100 mt-6">
+                            <button onclick="togglePhilosophy('community')" class="text-xs font-semibold text-brand-green-700 hover:text-brand-green-900 flex items-center gap-1.5">
+                                See Community Methods <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Dynamic Philosphy Drawer Detail Box -->
+                <div id="philosophy-detail-box" class="hidden p-6 sm:p-8 bg-brand-blue-950 text-white rounded-3xl border border-brand-purple-800/40 shadow-xl transition-all relative">
+                    <button onclick="closePhilosophyBox()" class="absolute top-4 right-4 text-brand-blue-200 hover:text-white bg-white/10 p-2 rounded-full border border-white/10">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                    <div id="philosophy-content" class="space-y-3 pr-6">
+                        <!-- Populated Dynamically -->
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2: Classroom Resources & Gamified Learning -->
+        <section id="resources" class="py-20 bg-brand-blue-50/50 border-t border-brand-blue-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand-green-600 font-semibold tracking-wider uppercase text-xs font-display">Active Learning Tools</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-blue-900 mt-2">Bilingual Tools, Conversation Sparkers & Quests</h2>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        Say goodbye to silent scrolling! These real-time widgets are built to get you talking, drawing connections, and testing your figurative language skills.
+                    </p>
+                </div>
+
+                <!-- Tool Panel Columns -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch mb-12">
+                    
+                    <!-- Left: Anti-Screen Conversation Sparker -->
+                    <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-brand-purple-100 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-brand-purple-100 text-brand-purple-700 flex items-center justify-center border border-brand-purple-200 shadow-sm">
+                                    <i class="fa-solid fa-comments text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-brand-blue-900">Anti-Screen Conversation Sparker</h3>
+                                    <p class="text-[10px] text-brand-purple-700 font-bold uppercase tracking-wide">Fostering Restorative Peer Dialogue</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-600 mb-6 leading-relaxed">
+                                Put down your tablet, face your partner, and click below to generate a deep-thinking question about our core novels, complete with sentence frames to assist English Language Learners.
+                            </p>
+
+                            <!-- Spark Box Layout -->
+                            <div class="bg-gradient-to-br from-brand-blue-950 to-brand-purple-950 text-white p-5 rounded-2xl border border-brand-purple-800/40 shadow-inner min-h-[160px] flex flex-col justify-between">
+                                <div id="prompt-cat" class="text-[10px] font-bold text-brand-green-400 uppercase tracking-widest mb-2">
+                                    Ready to Spark
+                                </div>
+                                <p id="prompt-txt" class="text-xs sm:text-sm font-light leading-relaxed italic text-brand-blue-100">
+                                    "Your perspective matters. Select a book theme below to design a bridge of conversation with your classmate!"
+                                </p>
+                                <div id="prompt-stem-box" class="mt-4 bg-white/10 p-2.5 rounded-xl text-[10px] text-brand-purple-200 border border-white/5 hidden">
+                                    <!-- Dynamic Stem -->
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Spark Selector Controls -->
+                        <div class="space-y-2 pt-6 border-t border-gray-100 mt-6">
+                            <span class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider">Select Theme:</span>
+                            <div class="grid grid-cols-3 gap-2">
+                                <button onclick="triggerSpark('spirit-bear')" class="py-2 px-1 text-[10px] font-bold bg-brand-blue-50 hover:bg-brand-blue-700 hover:text-white rounded-xl border border-brand-blue-100 text-brand-blue-800 transition">
+                                    <i class="fa-solid fa-tree mr-1 text-brand-blue-600"></i> Spirit Bear
+                                </button>
+                                <button onclick="triggerSpark('outsiders')" class="py-2 px-1 text-[10px] font-bold bg-brand-purple-50 hover:bg-brand-purple-700 hover:text-white rounded-xl border border-brand-purple-100 text-brand-purple-800 transition">
+                                    <i class="fa-solid fa-people-group mr-1 text-brand-purple-600"></i> Outsiders
+                                </button>
+                                <button onclick="triggerSpark('dahl')" class="py-2 px-1 text-[10px] font-bold bg-brand-green-50 hover:bg-brand-green-700 hover:text-white rounded-xl border border-brand-green-100 text-brand-green-800 transition">
+                                    <i class="fa-solid fa-wand-magic-sparkles mr-1 text-brand-green-700"></i> Roald Dahl
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Right: Dynamic Frayer Model Scaffold -->
+                    <div class="lg:col-span-6 bg-white rounded-3xl p-6 sm:p-8 border border-brand-blue-100 shadow-sm flex flex-col justify-between">
+                        <div>
+                            <div class="flex items-center gap-3 mb-4">
+                                <div class="w-10 h-10 rounded-xl bg-brand-green-100 text-brand-green-700 flex items-center justify-center border border-brand-green-200 shadow-sm">
+                                    <i class="fa-solid fa-shapes text-lg"></i>
+                                </div>
+                                <div>
+                                    <h3 class="font-display font-bold text-lg text-brand-blue-900">Vocabulary Frayer Map Builder</h3>
+                                    <p class="text-[10px] text-brand-green-700 font-bold uppercase tracking-wide">Language Acquisition Scaffold</p>
+                                </div>
+                            </div>
+                            <p class="text-xs text-gray-600 mb-6 leading-relaxed">
+                                Explore 7th-grade vocabulary. Select a curated novel term to load, edit elements in real-time, and copy your text to map on physical charts!
+                            </p>
+
+                            <!-- Preload select -->
+                            <div class="mb-4">
+                                <label class="block text-[10px] font-bold text-gray-400 uppercase tracking-wider mb-1">Preload Novel Vocabulary:</label>
+                                <select id="vocab-select" onchange="loadPresetVocab()" class="w-full text-xs px-2.5 py-1.5 border border-brand-blue-100 rounded-lg bg-brand-blue-50/50 focus:outline-none focus:ring-1 focus:ring-brand-purple-500">
+                                    <option value="adversity">Adversity (Touching Spirit Bear)</option>
+                                    <option value="gallant">Gallant (The Outsiders)</option>
+                                    <option value="melancholy">Melancholy (Roald Dahl's Boy)</option>
+                                </select>
+                            </div>
+
+                            <!-- Interactive Inputs grid -->
+                            <div class="grid grid-cols-2 gap-2 text-[10px] mb-4">
+                                <div>
+                                    <label class="block text-gray-500 mb-0.5">Word</label>
+                                    <input id="frayer-word" type="text" oninput="drawFrayer()" class="w-full border p-1 rounded bg-brand-blue-50/30">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-500 mb-0.5">My Definition</label>
+                                    <input id="frayer-def" type="text" oninput="drawFrayer()" class="w-full border p-1 rounded bg-brand-blue-50/30">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-500 mb-0.5">Characteristics</label>
+                                    <input id="frayer-traits" type="text" oninput="drawFrayer()" class="w-full border p-1 rounded bg-brand-blue-50/30">
+                                </div>
+                                <div>
+                                    <label class="block text-gray-500 mb-0.5">Examples</label>
+                                    <input id="frayer-ex" type="text" oninput="drawFrayer()" class="w-full border p-1 rounded bg-brand-blue-50/30">
+                                </div>
+                            </div>
+
+                            <!-- Frayer Grid Output display -->
+                            <div class="grid grid-cols-2 gap-1.5 bg-brand-blue-900 p-2.5 rounded-xl text-[10px] text-gray-800 font-light border border-brand-blue-950">
+                                <div class="bg-white p-2 rounded-lg">
+                                    <strong class="text-brand-purple-700 block text-[9px] uppercase border-b pb-0.5 mb-1">Definition</strong>
+                                    <span id="f-def" class="block leading-tight h-8 overflow-hidden"></span>
+                                </div>
+                                <div class="bg-white p-2 rounded-lg">
+                                    <strong class="text-brand-purple-700 block text-[9px] uppercase border-b pb-0.5 mb-1">Traits</strong>
+                                    <span id="f-traits" class="block leading-tight h-8 overflow-hidden"></span>
+                                </div>
+                                <div class="col-span-2 bg-gradient-to-r from-brand-purple-700 to-brand-green-700 text-white text-center py-1.5 rounded-md font-display font-bold uppercase tracking-wider">
+                                    Word: <span id="f-word" class="text-brand-green-300"></span>
+                                </div>
+                                <div class="bg-white p-2 rounded-lg">
+                                    <strong class="text-brand-purple-700 block text-[9px] uppercase border-b pb-0.5 mb-1">Examples</strong>
+                                    <span id="f-ex" class="block leading-tight h-8 overflow-hidden"></span>
+                                </div>
+                                <div class="bg-white p-2 rounded-lg">
+                                    <strong class="text-brand-purple-700 block text-[9px] uppercase border-b pb-0.5 mb-1">Non-Examples</strong>
+                                    <span id="f-non" class="block leading-tight h-8 overflow-hidden">Rushing without trying, giving up instantly, stagnation.</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="pt-4 border-t border-gray-100 mt-6 flex justify-between items-center text-xs">
+                            <button onclick="copyFrayerToClipboard()" class="text-brand-green-700 hover:text-brand-green-900 font-bold flex items-center gap-1">
+                                <i class="fa-solid fa-copy"></i> Export Map
+                            </button>
+                            <span id="copy-confirm" class="hidden text-brand-purple-600 font-bold animate-pulse text-[10px]">Copied!</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Gamified Grammar & Film Quest Card -->
+                <div class="bg-gradient-to-tr from-brand-blue-900 via-brand-purple-900 to-brand-green-950 rounded-3xl p-6 sm:p-8 text-white shadow-xl border border-brand-purple-800/40">
+                    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-7 space-y-4">
+                            <span class="bg-brand-green-500 text-brand-green-950 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">Interactive Classroom Game</span>
+                            <h3 class="font-display text-2xl sm:text-3xl font-bold">The Grammar & Film Quest</h3>
+                            <p class="text-xs text-brand-blue-100 leading-relaxed font-light">
+                                Mrs. Farlee loves games and movies! Try this live game challenge with your desk partner. Identify figurative language devices and grammar clauses hidden in movie clips, book setups, and Roald Dahl extracts.
+                            </p>
+                            
+                            <!-- Question Card Display -->
+                            <div id="quest-zone" class="bg-white/10 p-5 rounded-2xl border border-white/10 space-y-4">
+                                <!-- Loaded via Script -->
+                            </div>
+                        </div>
+
+                        <!-- Scoreboard and Visual Progression -->
+                        <div class="lg:col-span-5 bg-white text-gray-800 p-5 sm:p-6 rounded-2xl shadow-xl space-y-4">
+                            <div class="flex justify-between items-center border-b pb-2">
+                                <span class="font-display font-bold text-xs text-brand-blue-900">Your Classmates Scoreboard</span>
+                                <span class="text-[10px] bg-brand-purple-100 text-brand-purple-800 px-2 rounded-full font-bold">Interactive</span>
+                            </div>
+
+                            <div class="flex items-center justify-around py-4">
+                                <div class="text-center">
+                                    <span id="score-counter" class="block text-4xl font-display font-bold text-brand-purple-600">0</span>
+                                    <span class="text-[9px] text-gray-400 font-bold uppercase">Points Earned</span>
+                                </div>
+                                <div class="h-10 w-px bg-gray-200"></div>
+                                <div class="text-center">
+                                    <span id="streak-counter" class="block text-4xl font-display font-bold text-brand-green-500">0</span>
+                                    <span class="text-[9px] text-gray-400 font-bold uppercase">Current Streak</span>
+                                </div>
+                            </div>
+
+                            <div class="bg-brand-blue-50/50 p-3 rounded-xl border border-brand-blue-100 text-[11px] leading-relaxed">
+                                <strong class="text-brand-blue-900 block mb-1">Mrs. Farlee's Literary Note:</strong>
+                                <span id="game-advice">Select an answer to reveal how screenplays, books, and board games utilize figurative grammar to connect with audiences.</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Anchor Chart Tab Drawer -->
+                <div class="mt-12 bg-white rounded-3xl p-6 sm:p-8 border border-brand-blue-100 shadow-sm">
+                    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6 border-b pb-4">
+                        <div>
+                            <h3 class="font-display font-bold text-lg text-brand-blue-900">Anchor Charts & Visual Guides</h3>
+                            <p class="text-xs text-gray-400">Essential structures for 7th-grade speech and writing patterns</p>
+                        </div>
+                        <div class="flex flex-wrap gap-1 bg-brand-blue-50 p-1.5 rounded-2xl self-start border border-brand-blue-100">
+                            <button onclick="switchAnchor('fig-lang')" id="tab-fig" class="px-3.5 py-1 text-[10px] font-bold bg-brand-purple-700 text-white rounded-lg shadow-sm transition-all">Figurative Devices</button>
+                            <button onclick="switchAnchor('clauses')" id="tab-clause" class="px-3.5 py-1 text-[10px] font-bold text-gray-600 hover:text-brand-blue-700 transition-all">7th Grammar: Clauses</button>
+                            <button onclick="switchAnchor('restorative')" id="tab-restore" class="px-3.5 py-1 text-[10px] font-bold text-gray-600 hover:text-brand-green-700 transition-all">Circle Justice Dialogue</button>
+                        </div>
+                    </div>
+
+                    <div id="anchor-content" class="min-h-[140px] flex items-center">
+                        <!-- Loaded dynamically -->
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 3: Reading, Writing, & Real World Connections -->
+        <section id="curriculum" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-brand-purple-600 font-semibold tracking-wider uppercase text-xs font-display">Living Literacy</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-blue-900 mt-2">Connecting Literature & Grammar to Real-World Audiences</h2>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        We don't complete grammar worksheets just to fill folders. We study metaphors in *The Outsiders* to master human empathy, we read *Touching Spirit Bear* to understand accountability, and we analyze cinema storytelling to gain real-world voice.
+                    </p>
+                </div>
+
+                <!-- Core Book Themes & Projects -->
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                    
+                    <!-- Book Card 1: Touching Spirit Bear -->
+                    <div class="bg-gradient-to-b from-brand-blue-50/50 via-white to-white border border-brand-blue-100 rounded-3xl p-6 flex flex-col justify-between hover:shadow-lg transition-all">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-brand-blue-100 text-brand-blue-800 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Unit 1 Focus</span>
+                                <i class="fa-solid fa-tree text-brand-blue-700 text-lg"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-brand-blue-950">Restorative Justice Circle</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Explore accountability and healing through Cole's journey in *Touching Spirit Bear*. Students will organize active, screen-free classroom circles, studying the psychology of anger and writing research proposals for school restorative systems.
+                            </p>
+                            <div class="bg-brand-blue-100/30 p-2.5 rounded-xl border border-brand-blue-100/50">
+                                <span class="block text-[10px] font-bold text-brand-blue-800 uppercase mb-0.5">7th Grade Skills:</span>
+                                <p class="text-[10px] text-gray-500 leading-tight">Prepositional phrases, complex sentence clauses, active dialogue stems.</p>
+                            </div>
+                        </div>
+                        <button onclick="expandNovelDetails('bear')" class="text-xs font-bold text-brand-blue-700 hover:text-brand-blue-900 flex items-center gap-1.5 mt-6">
+                            See Circle Justice Outlines <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+
+                    <!-- Book Card 2: Roald Dahl -->
+                    <div class="bg-gradient-to-b from-brand-purple-50/50 via-white to-white border border-brand-purple-100 rounded-3xl p-6 flex flex-col justify-between hover:shadow-lg transition-all">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-brand-purple-100 text-brand-purple-800 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Unit 2 Focus</span>
+                                <i class="fa-solid fa-wand-magic-sparkles text-brand-purple-700 text-lg"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-brand-purple-950">Cinematic Script & Wit</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Unpack Roald Dahl's grotesque humor and bizarre characterizations. Students script a movie trailer scene adaptation, aligning descriptive, hyper-focused dialogue with visual cinematography directions.
+                            </p>
+                            <div class="bg-brand-purple-100/30 p-2.5 rounded-xl border border-brand-purple-100/50">
+                                <span class="block text-[10px] font-bold text-brand-purple-800 uppercase mb-0.5">7th Grade Skills:</span>
+                                <p class="text-[10px] text-gray-500 leading-tight">Hyperbole, visual puns, coordinating conjunctions, voice pacing.</p>
+                            </div>
+                        </div>
+                        <button onclick="expandNovelDetails('dahl')" class="text-xs font-bold text-brand-purple-700 hover:text-brand-purple-900 flex items-center gap-1.5 mt-6">
+                            See Adaptation Outlines <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+
+                    <!-- Book Card 3: The Outsiders -->
+                    <div class="bg-gradient-to-b from-brand-green-50/50 via-white to-white border border-brand-green-100 rounded-3xl p-6 flex flex-col justify-between hover:shadow-lg transition-all">
+                        <div class="space-y-4">
+                            <div class="flex justify-between items-start">
+                                <span class="bg-brand-green-100 text-brand-green-800 text-[10px] font-bold px-2.5 py-1 rounded-full uppercase">Unit 3 Focus</span>
+                                <i class="fa-solid fa-people-group text-brand-green-700 text-lg"></i>
+                            </div>
+                            <h3 class="font-display font-bold text-lg text-brand-green-950">Stereotypes & Community</h3>
+                            <p class="text-xs text-gray-600 leading-relaxed">
+                                Go back to the 1960s with *The Outsiders*. Analyze sibling loyalty and structural division. Students will interview grandparents or community members to draft comparison profiles about teenage hurdles then and now.
+                            </p>
+                            <div class="bg-brand-green-100/30 p-2.5 rounded-xl border border-brand-green-100/50">
+                                <span class="block text-[10px] font-bold text-brand-green-800 uppercase mb-0.5">7th Grade Skills:</span>
+                                <p class="text-[10px] text-gray-500 leading-tight">Symbolism (sunsets, gold), parenthetical citation, objective summaries.</p>
+                            </div>
+                        </div>
+                        <button onclick="expandNovelDetails('outsiders')" class="text-xs font-bold text-brand-green-700 hover:text-brand-green-900 flex items-center gap-1.5 mt-6">
+                            See Socio-Economic Outlines <i class="fa-solid fa-chevron-right text-[10px]"></i>
+                        </button>
+                    </div>
+
+                </div>
+
+                <!-- Dynamic Outline Drawer Detail Box -->
+                <div id="curriculum-detail-drawer" class="hidden mt-8 p-6 sm:p-8 bg-brand-blue-900 text-white rounded-3xl border border-brand-purple-800/40 shadow-xl transition-all relative">
+                    <!-- Populated dynamically via JS -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Section 4: Community Joy Board -->
+        <section id="community" class="py-20 bg-brand-blue-50/50 border-t border-brand-blue-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-12">
+                    <span class="text-brand-purple-600 font-semibold tracking-wider uppercase text-xs font-display">Student Empowerment</span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-brand-blue-900 mt-2">Classroom Community Joy Board</h2>
+                    <p class="text-sm text-gray-600 mt-4 leading-relaxed">
+                        To sustain a supportive classroom community, our students pin positive shoutouts and peer-to-peer appreciation daily. Share some encouragement with your teammates!
+                    </p>
+                </div>
+
+                <!-- Interactive Corkboard Playground -->
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+                    
+                    <!-- Left: Post a message -->
+                    <div class="lg:col-span-4 bg-white p-6 rounded-3xl border border-brand-blue-100 shadow-sm space-y-4">
+                        <h3 class="font-display font-bold text-base text-brand-blue-900 flex items-center gap-2">
+                            <i class="fa-solid fa-map-pin text-brand-purple-600"></i> Pin Your Shoutout
+                        </h3>
+                        
+                        <div class="space-y-3 text-xs">
+                            <div>
+                                <label class="block text-gray-600 font-semibold mb-1">Your Name / Initials</label>
+                                <input id="note-author" type="text" placeholder="e.g., Mateo R. or Guest Teacher" class="w-full px-3 py-2 border border-brand-blue-100 rounded-xl bg-brand-blue-50/30 focus:outline-none focus:ring-1 focus:ring-brand-purple-500">
+                            </div>
+                            <div>
+                                <label class="block text-gray-600 font-semibold mb-1">Your Encouraging Note</label>
+                                <textarea id="note-text" placeholder="Encourage a teammate on their public speaking, celebrate their vocabulary usage, or say hello..." class="w-full px-3 py-2 border border-brand-blue-100 rounded-xl bg-brand-blue-50/30 focus:outline-none focus:ring-1 focus:ring-brand-purple-500 h-20"></textarea>
+                            </div>
+                            <div>
+                                <label class="block text-gray-600 font-semibold mb-1">Select Sticky Note Palette</label>
+                                <div class="grid grid-cols-3 gap-2">
+                                    <button onclick="setStickyColor('violet')" id="palette-violet" class="w-full h-8 rounded-lg bg-brand-purple-50 border border-brand-purple-400 hover:scale-105 transition-all"></button>
+                                    <button onclick="setStickyColor('mint')" id="palette-mint" class="w-full h-8 rounded-lg bg-brand-green-50 border border-brand-green-300 hover:scale-105 transition-all"></button>
+                                    <button onclick="setStickyColor('slate')" id="palette-slate" class="w-full h-8 rounded-lg bg-brand-blue-50 border border-brand-blue-300 hover:scale-105 transition-all"></button>
+                                </div>
+                            </div>
+                            <button onclick="postJoyNote()" class="w-full bg-gradient-to-r from-brand-blue-800 to-brand-purple-800 hover:from-brand-blue-900 hover:to-brand-purple-900 text-white font-display font-semibold py-3 rounded-xl shadow-md transition-all text-xs">
+                                Pin To Corkboard
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Right: Board space -->
+                    <div class="lg:col-span-8 bg-brand-blue-900/10 border-4 border-dashed border-brand-purple-100 rounded-3xl p-6 min-h-[340px] shadow-inner">
+                        <div class="flex items-center justify-between mb-4 border-b border-brand-purple-100/50 pb-2 text-xs">
+                            <span class="font-bold text-brand-blue-900 uppercase tracking-widest"><i class="fa-solid fa-map-pin text-brand-purple-700"></i> Class Corkboard</span>
+                            <span id="board-total" class="font-semibold bg-white border border-brand-blue-100 px-2.5 py-0.5 rounded-full text-brand-blue-800">6 Pinned notes</span>
+                        </div>
+
+                        <!-- Notes container -->
+                        <div id="corkboard-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+                            <!-- Populated Dynamically -->
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer id="contact-footer" class="bg-brand-blue-950 text-brand-blue-100 pt-16 pb-8 border-t border-brand-blue-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-12 pb-12 border-b border-brand-blue-900">
+                
+                <!-- School and teacher parameters -->
+                <div class="space-y-4">
+                    <h3 class="font-display text-2xl font-bold text-white">Room 214 Sanctuary</h3>
+                    <p class="text-xs text-brand-blue-200 leading-relaxed font-light">
+                        Glendale Heights Middle School • We actively partner with families of all socioeconomic backgrounds to make language a path of civic and individual discovery.
+                    </p>
+                    <div class="flex flex-wrap gap-2 pt-1">
+                        <span class="text-[10px] bg-brand-blue-900 px-3 py-1 rounded-full text-brand-blue-100 border border-brand-blue-800 font-bold"><i class="fa-solid fa-book-open text-brand-purple-400"></i> Reading M.S.</span>
+                        <span class="text-[10px] bg-brand-blue-900 px-3 py-1 rounded-full text-brand-blue-100 border border-brand-blue-800 font-bold"><i class="fa-solid fa-language text-brand-green-400"></i> ESL Specialist</span>
+                    </div>
+                </div>
+
+                <!-- Families Connection / Newsletter Form -->
+                <div class="space-y-4">
+                    <h4 class="font-display font-bold text-sm text-white">Families & Guardians Connection</h4>
+                    <p class="text-xs text-brand-blue-200 leading-relaxed font-light">
+                        Sign up to receive our monthly 'Restorative Dialogue & Movie Sparks' guide, keeping classroom literature connected to conversations at home.
+                    </p>
+                    <form onsubmit="subscribeGuardian(event)" class="flex gap-2">
+                        <input id="sub-email" type="email" required placeholder="Guardian Email Address" class="px-3.5 py-2.5 text-xs rounded-xl bg-brand-blue-900 text-white placeholder-brand-blue-400 focus:outline-none focus:ring-1 focus:ring-brand-purple-500 w-full border border-brand-blue-800">
+                        <button type="submit" class="bg-brand-purple-700 hover:bg-brand-purple-800 text-white font-bold text-xs px-4 rounded-xl transition">Join</button>
+                    </form>
+                    <span id="sub-ok" class="hidden text-xs text-brand-green-400 font-bold animate-pulse">Success! Welcome to Room 214.</span>
+                </div>
+
+                <!-- Classroom Coordinates -->
+                <div class="space-y-4">
+                    <h4 class="font-display font-bold text-sm text-white">Coordinates & Contact</h4>
+                    <ul class="text-xs space-y-2 text-brand-blue-200 font-light">
+                        <li><i class="fa-solid fa-envelope mr-2 text-brand-purple-400"></i> mfarlee@glendaleHeightsMS.org</li>
+                        <li><i class="fa-solid fa-building mr-2 text-brand-green-400"></i> Glendale Heights Middle School, Room 214</li>
+                        <li><i class="fa-solid fa-phone-flip mr-2 text-brand-blue-400"></i> (630) 555-0214 ext. 214</li>
+                    </ul>
+                    <p class="text-[10px] text-brand-blue-300 italic font-light">
+                        Parents are highly welcome to write in Spanish, English, or their preferred home languages. Let's communicate together!
+                    </p>
+                </div>
+
+            </div>
+
+            <!-- Bottom Footnote -->
+            <div class="pt-8 flex flex-col sm:flex-row justify-between items-center text-xs text-brand-blue-300 gap-4">
+                <p>© 2026 Mrs. Farlee's ELA Classroom Portal. All Rights Reserved. Stay gold.</p>
+                <div class="flex gap-4">
+                    <a href="#about" class="hover:text-white transition">My Philosophy</a>
+                    <a href="#resources" class="hover:text-white transition">Interactive Sandbox</a>
+                    <a href="#curriculum" class="hover:text-white transition">Curriculum Map</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        window.onload = function() {
+            // Render the initial corkboard shoutouts
+            drawBoard();
+            // Start conversational prompt generator
+            triggerSpark('spirit-bear');
+            // Preset first grammar game question
+            renderQuestQuestion();
+            // Prep vocab presets
+            loadPresetVocab();
+            // Draw default anchor chart
+            switchAnchor('fig-lang');
+        };
+
+        // Navigation drawer controls
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            const icon = document.getElementById('mobile-menu-icon');
+            menu.classList.toggle('hidden');
+            if (menu.classList.contains('hidden')) {
+                icon.className = "fa-solid fa-bars text-2xl";
+            } else {
+                icon.className = "fa-solid fa-xmark text-2xl";
+            }
+        }
+
+        // Accessibility triggers
+        let highContrast = false;
+        function toggleAccessibilityMenu() {
+            const el = document.getElementById('accessibility-menu');
+            el.classList.toggle('hidden');
+        }
+
+        function setFontSize(size) {
+            document.body.classList.remove('text-xs', 'text-sm', 'text-base', 'text-lg');
+            if (size === 'small') {
+                document.body.classList.add('text-sm');
+            } else if (size === 'medium') {
+                document.body.classList.add('text-base');
+            } else if (size === 'large') {
+                document.body.classList.add('text-lg');
+            }
+        }
+
+        function toggleHighContrast() {
+            highContrast = !highContrast;
+            if (highContrast) {
+                document.body.style.filter = "contrast(1.25) saturate(0.9)";
+            } else {
+                document.body.style.filter = "none";
+            }
+        }
+
+        // About Mrs. Farlee Pedagogical Drawer details
+        const detailsData = {
+            hobbies: {
+                title: "Gamified Grammar & Visual Cinematic Methods",
+                category: "Connecting Games & Movies to ELA",
+                desc: "Why study clauses through dry textbooks? In Room 214, Mrs. Farlee uses film adaptations to teach cinematography versus narration. We break down the screenplay structures of *Roald Dahl's Matilda*, play tabletop grammar quests, and gamify parts-of-speech mechanics. This keeps competitive and imaginative students actively excited to participate."
+            },
+            esl: {
+                title: "Masters in Reading & ESL Multilingual Assets",
+                category: "Socio-Economic & Language Equity",
+                desc: "Diverse backgrounds are our classroom's superpower. Rather than forcing direct memorization, we utilize cognate charts, Spanish-English roots, visual graphic organizer Frayer templates, and dual-language partnership frameworks. This ensures that academic words like 'adversity' or 'gallant' are built collaboratively."
+            },
+            community: {
+                title: "Eliminating Classroom Screen Isolation",
+                category: "Restorative Face-to-Face Dialogue",
+                desc: "A silent classroom full of Chromebook screens is a lonely classroom. Room 214 prioritizes student interaction. Daily socratic discussions, physical group check-ins, and shared socratic speaking frameworks give teenagers the real-life oral skills, active listening abilities, and personal confidence they need in a high-tech world."
+            }
+        };
+
+        function togglePhilosophy(key) {
+            const box = document.getElementById('philosophy-detail-box');
+            const target = document.getElementById('philosophy-content');
+            box.classList.remove('hidden');
+
+            const item = detailsData[key];
+            target.innerHTML = `
+                <span class="bg-brand-green-500 text-brand-green-950 text-[10px] font-bold px-3 py-1 rounded-full uppercase tracking-wider">${item.category}</span>
+                <h4 class="font-display font-bold text-lg text-white mt-2">${item.title}</h4>
+                <p class="text-xs text-brand-blue-100 leading-relaxed font-light">${item.desc}</p>
+            `;
+            box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closePhilosophyBox() {
+            document.getElementById('philosophy-detail-box').classList.add('hidden');
+        }
+
+        const conversationPrompts = {
+            'spirit-bear': {
+                cat: "Restorative & Circle Justice dialogue",
+                text: "In Touching Spirit Bear, Cole faces consequences on the remote island. How does isolation affect a person differently than healing inside a community circle?",
+                stem: "Dialogue Frame: 'I think isolation changes someone because... whereas healing within a community circle allows...'"
+            },
+            'outsiders': {
+                cat: "Socio-Economic & Empathy dialogue",
+                text: "Ponyboy realized that Greasers and Socs 'see the same sunset.' What is a common interest or experience that could connect rival social groups in our school today?",
+                stem: "Dialogue Frame: 'Even though different groups seem separated, we actually share... which could bridge us by...'"
+            },
+            'dahl': {
+                cat: "Figurative Wit & Hyperbole dialogue",
+                text: "Roald Dahl writes extreme characterizations (like Miss Trunchbull) to highlight flaws. Pick one teacher or character in cinema/novels. How does Dahl's use of exaggeration help us notice their personality?",
+                stem: "Dialogue Frame: 'When the story exaggerates... it reveals that the character is... which teaches us...'"
+            }
+        };
+
+        function triggerSpark(bookKey) {
+            const data = conversationPrompts[bookKey];
+            document.getElementById('prompt-cat').innerText = data.cat;
+            document.getElementById('prompt-txt').innerText = `"${data.text}"`;
+            
+            const frameBox = document.getElementById('prompt-stem-box');
+            frameBox.classList.remove('hidden');
+            frameBox.innerText = data.stem;
+        }
+
+        const vocabPresets = {
+            adversity: {
+                word: "Adversity",
+                def: "Substantial difficulties, hardships, or misfortune.",
+                traits: "Requires resilience, acts as a test of strength, found in major character arcs.",
+                ex: "Cole Matthews learning to survive on the island after being attacked by the Spirit Bear."
+            },
+            gallant: {
+                word: "Gallant",
+                def: "Brave, heroic, noble-minded, or chivalrous in behavior.",
+                traits: "Selfless actions, protecting others, standing up for friends under pressure.",
+                ex: "Johnny Cade risking his life to pull children from the burning church in The Outsiders."
+            },
+            melancholy: {
+                word: "Melancholy",
+                def: "A deep, pensive, and long-lasting feeling of sadness or contemplation.",
+                traits: "Quiet reflections, longing for past moments, expressive sensory details.",
+                ex: "Roald Dahl reflecting on the cold, lonely aspects of Norwegian boarding schools in 'Boy'."
+            }
+        };
+
+        function loadPresetVocab() {
+            const val = document.getElementById('vocab-select').value;
+            const item = vocabPresets[val];
+
+            document.getElementById('frayer-word').value = item.word;
+            document.getElementById('frayer-def').value = item.def;
+            document.getElementById('frayer-traits').value = item.traits;
+            document.getElementById('frayer-ex').value = item.ex;
+
+            drawFrayer();
+        }
+
+        function drawFrayer() {
+            const w = document.getElementById('frayer-word').value || "Term";
+            const d = document.getElementById('frayer-def').value || "Definition details...";
+            const t = document.getElementById('frayer-traits').value || "Characteristics...";
+            const e = document.getElementById('frayer-ex').value || "Real-world examples...";
+
+            document.getElementById('f-word').innerText = w;
+            document.getElementById('f-def').innerText = d;
+            document.getElementById('f-traits').innerText = t;
+            document.getElementById('f-ex').innerText = e;
+        }
+
+        function copyFrayerToClipboard() {
+            const w = document.getElementById('f-word').innerText;
+            const d = document.getElementById('f-def').innerText;
+            const t = document.getElementById('f-traits').innerText;
+            const e = document.getElementById('f-ex').innerText;
+
+            const content = `Frayer Organizer: [${w}]\nDefinition: ${d}\nTraits: ${t}\nExamples: ${e}\nNon-Examples: Instant surrender, lack of effort.`;
+
+            const dummy = document.createElement('textarea');
+            dummy.value = content;
+            document.body.appendChild(dummy);
+            dummy.select();
+            document.execCommand('copy');
+            document.body.removeChild(dummy);
+
+            const check = document.getElementById('copy-confirm');
+            check.classList.remove('hidden');
+            setTimeout(() => check.classList.add('hidden'), 2000);
+        }
+
+        const questQuestions = [
+            {
+                prompt: "Ponyboy says: 'The sun was like a gold coin sinking into the hills.' Which figurative language device is Johnny Cade admiring here?",
+                answers: ["Metaphor", "Simile", "Personification"],
+                correct: 1,
+                hint: "Correct! The word 'like' establishes a clear Simile comparison, reinforcing the transient theme: 'Nothing gold can stay.'",
+                miss: "Incorrect. Try again! Look for comparison words like 'as' or 'like' in the quote."
+            },
+            {
+                prompt: "In Matilda, Roald Dahl describes Miss Trunchbull as: 'a fierce tyrannosaur who could devour a playground in one gulp.' What is this extreme exaggeration called?",
+                answers: ["Alliteration", "Understatement", "Hyperbole"],
+                correct: 2,
+                hint: "Brilliant! Devouring an entire playground is a textbook hyperbole, highlighting Dahl's grotesque satire.",
+                miss: "Not quite. Hyperbole is extreme exaggeration used for comedic or dramatic effect."
+            },
+            {
+                prompt: "Identify the type of dependent clause in this sentence: 'Because Cole Matthews angered the Spirit Bear, he suffered critical injuries.'",
+                answers: ["Adverbial Clause", "Adjectival Clause", "Noun Clause"],
+                correct: 0,
+                hint: "Spot on! 'Because Cole Matthews angered the Spirit Bear' is an Adverbial Clause showing cause-and-effect.",
+                miss: "Think about how 'Because...' shows cause and modifies the action of suffering injuries."
+            }
+        ];
+
+        let questIdx = 0;
+        let points = 0;
+        let currentStreak = 0;
+
+        function renderQuestQuestion() {
+            const q = questQuestions[questIdx];
+            const zone = document.getElementById('quest-zone');
+            
+            let btnCode = "";
+            q.answers.forEach((ans, i) => {
+                btnCode += `<button onclick="testQuestAnswer(${i})" class="w-full text-left py-2.5 px-4 bg-white/10 hover:bg-white/20 border border-white/10 rounded-xl text-xs transition-all flex justify-between items-center">
+                    <span>${ans}</span>
+                    <i class="fa-regular fa-circle-play text-[10px] text-brand-green-300"></i>
+                </button>`;
+            });
+
+            zone.innerHTML = `
+                <div class="flex justify-between items-center text-[10px] text-brand-purple-200">
+                    <span>QUIZ CHALLENGE ${questIdx + 1}/${questQuestions.length}</span>
+                    <span class="bg-brand-purple-800 text-white font-mono px-2 py-0.5 rounded-full">Active</span>
+                </div>
+                <h4 class="font-display font-medium text-sm leading-relaxed text-white">
+                    ${q.prompt}
+                </h4>
+                <div class="space-y-2 pt-2">
+                    ${btnCode}
+                </div>
+            `;
+        }
+
+        function testQuestAnswer(ansIdx) {
+            const q = questQuestions[questIdx];
+            const adviceBox = document.getElementById('game-advice');
+
+            if (ansIdx === q.correct) {
+                points += 100;
+                currentStreak++;
+                adviceBox.innerHTML = `<span class="text-brand-green-700 font-bold">✓ CORRECT!</span> ${q.hint}`;
+                document.getElementById('score-counter').innerText = points;
+                document.getElementById('streak-counter').innerText = currentStreak;
+            } else {
+                currentStreak = 0;
+                adviceBox.innerHTML = `<span class="text-red-600 font-bold">✗ STREAK BROKEN!</span> ${q.miss}`;
+                document.getElementById('streak-counter').innerText = currentStreak;
+            }
+
+            // Progress to next question loop
+            questIdx = (questIdx + 1) % questQuestions.length;
+            setTimeout(() => {
+                renderQuestQuestion();
+            }, 3000);
+        }
+
+        const anchorCharts = {
+            'fig-lang': `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full text-xs">
+                    <div class="p-4 bg-gradient-to-br from-brand-purple-50 to-brand-purple-100 rounded-2xl border border-brand-purple-200 shadow-sm">
+                        <span class="bg-brand-purple-700 text-white font-display text-[9px] px-2 py-0.5 rounded uppercase">Metaphor</span>
+                        <h4 class="font-display font-bold text-brand-purple-950 mt-1.5">Direct Comparison</h4>
+                        <p class="text-gray-600 mt-1 font-light">Comparing two unrelated targets directly without using "like/as". Example: "Greasers are the wild shadows of our town."</p>
+                    </div>
+                    <div class="p-4 bg-gradient-to-br from-brand-purple-50 to-brand-purple-100 rounded-2xl border border-brand-purple-200 shadow-sm">
+                        <span class="bg-brand-purple-700 text-white font-display text-[9px] px-2 py-0.5 rounded uppercase">Simile</span>
+                        <h4 class="font-display font-bold text-brand-purple-950 mt-1.5">As or Like Comparison</h4>
+                        <p class="text-gray-600 mt-1 font-light">Comparing two items using direct transition markers. Example: "Cole Matthews watched his environment change like a fading movie screen."</p>
+                    </div>
+                    <div class="p-4 bg-gradient-to-br from-brand-purple-50 to-brand-purple-100 rounded-2xl border border-brand-purple-200 shadow-sm">
+                        <span class="bg-brand-purple-700 text-white font-display text-[9px] px-2 py-0.5 rounded uppercase">Personification</span>
+                        <h4 class="font-display font-bold text-brand-purple-950 mt-1.5">Attributing Human Qualities</h4>
+                        <p class="text-gray-600 mt-1 font-light">Giving non-human characters human emotions. Example: "The island weather scolded Cole's deep anger."</p>
+                    </div>
+                </div>
+            `,
+            'clauses': `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full text-xs">
+                    <div class="p-4 bg-gradient-to-br from-brand-blue-50 to-brand-blue-100 rounded-2xl border border-brand-blue-200 shadow-sm">
+                        <span class="bg-brand-blue-700 text-white font-display text-[9px] px-2 py-0.5 rounded uppercase">Independent</span>
+                        <h4 class="font-display font-bold text-brand-blue-950 mt-1.5">Full Thought Units</h4>
+                        <p class="text-gray-600 mt-1 font-light">Expresses a complete concept and can stand on its own as a simple sentence. Example: "Ponyboy loved watching sunsets alone."</p>
+                    </div>
+                    <div class="p-4 bg-gradient-to-br from-brand-blue-50 to-brand-blue-100 rounded-2xl border border-brand-blue-200 shadow-sm">
+                        <span class="bg-brand-blue-700 text-white font-display text-[9px] px-2 py-0.5 rounded uppercase">Dependent</span>
+                        <h4 class="font-display font-bold text-brand-blue-950 mt-1.5">Fragment Thoughts</h4>
+                        <p class="text-gray-600 mt-1 font-light">Contains both subject and verb but lacks full resolution on its own. Example: "Because he felt misunderstood..."</p>
+                    </div>
+                    <div class="p-4 bg-gradient-to-br from-brand-blue-50 to-brand-blue-100 rounded-2xl border border-brand-blue-200 shadow-sm">
+                        <span class="bg-brand-blue-700 text-white font-display text-[9px] px-2 py-0.5 rounded uppercase">Conjunctions</span>
+                        <h4 class="font-display font-bold text-brand-blue-950 mt-1.5">Sentence Connectors</h4>
+                        <p class="text-gray-600 mt-1 font-light">Words like "and", "but", "so" that safely link independent thoughts without creating run-on errors.</p>
+                    </div>
+                </div>
+            `,
+            'restorative': `
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6 w-full text-xs">
+                    <div class="p-4 bg-gradient-to-br from-brand-green-50 to-brand-green-100 rounded-2xl border border-brand-green-200 shadow-sm">
+                        <span class="bg-brand-green-700 text-white font-display text-[9px] px-2 py-0.5 rounded uppercase">Step 1</span>
+                        <h4 class="font-display font-bold text-brand-green-950 mt-1.5">Listen to Learn</h4>
+                        <p class="text-gray-600 mt-1 font-light font-mono bg-white/60 p-1.5 rounded">"I want to understand your view on..."</p>
+                    </div>
+                    <div class="p-4 bg-gradient-to-br from-brand-green-50 to-brand-green-100 rounded-2xl border border-brand-green-200 shadow-sm">
+                        <span class="bg-brand-green-700 text-white font-display text-[9px] px-2 py-0.5 rounded uppercase">Step 2</span>
+                        <h4 class="font-display font-bold text-brand-green-950 mt-1.5">Validate Perspective</h4>
+                        <p class="text-gray-600 mt-1 font-light font-mono bg-white/60 p-1.5 rounded">"I notice that you interpreted..."</p>
+                    </div>
+                    <div class="p-4 bg-gradient-to-br from-brand-green-50 to-brand-green-100 rounded-2xl border border-brand-green-200 shadow-sm">
+                        <span class="bg-brand-green-700 text-white font-display text-[9px] px-2 py-0.5 rounded uppercase">Step 3</span>
+                        <h4 class="font-display font-bold text-brand-green-950 mt-1.5">Build Collectively</h4>
+                        <p class="text-gray-600 mt-1 font-light font-mono bg-white/60 p-1.5 rounded">"Adding to your point, we can infer..."</p>
+                    </div>
+                </div>
+            `
+        };
+
+        function switchAnchor(anchorKey) {
+            // Style resets
+            const btns = ['fig', 'clause', 'restore'];
+            btns.forEach(btn => {
+                document.getElementById(`tab-${btn}`).className = "px-3.5 py-1 text-[10px] font-bold text-gray-600 hover:text-brand-blue-700 transition-all";
+            });
+
+            // Target highlighted button
+            let targetBtn = "tab-fig";
+            if (anchorKey === 'clauses') targetBtn = "tab-clause";
+            if (anchorKey === 'restorative') targetBtn = "tab-restore";
+
+            document.getElementById(targetBtn).className = "px-3.5 py-1 text-[10px] font-bold bg-brand-purple-700 text-white rounded-lg shadow-sm transition-all";
+            document.getElementById('anchor-content').innerHTML = anchorCharts[anchorKey];
+        }
+
+        const novelDetails = {
+            bear: {
+                title: "Restorative Justice Proposal Project",
+                challenge: "Touching Spirit Bear • Circle Justice",
+                focus: "Students write a direct proposal advocating for restorative justice circles at Glendale Heights Middle School. They will study accountability metrics, present active speeches, and outline a step-by-step conflict resolution map.",
+                steps: [
+                    "Perform active, screen-free classroom circles mimicking restorative models.",
+                    "Draft formal problem-solution outlines explaining school behavior management.",
+                    "Integrate prepositional and parenthetical clauses to make arguments professional."
+                ]
+            },
+            dahl: {
+                title: "Cinematic Script & Screenplay Project",
+                challenge: "Roald Dahl • Grotesque Humor Adaptations",
+                focus: "How do directors translate literary exaggeration into screen action? Students script a short 2-minute film trailer adaptation of Matilda or Boy, writing detailed screenplay directions and cinematic camera cues alongside dialogue.",
+                steps: [
+                    "Compare physical Dahl character profiles with movie film frames.",
+                    "Utilize extreme hyperboles and metaphors in parenthetical instructions.",
+                    "Record dramatic table-read audio clips with a teammate to practice pacing."
+                ]
+            },
+            outsiders: {
+                title: "Socio-Economic Comparison Portrait",
+                challenge: "The Outsiders • Society Circles then & now",
+                focus: "What separates cliques today? Students investigate the barriers between Greasers and Socs in the 1960s, comparing those structures with modern digital bubbles. They will write descriptive profiles backed by primary research.",
+                steps: [
+                    "Draft structured, formal interview questions for elders or school partners.",
+                    "Study active versus passive voice mechanics to present clean arguments.",
+                    "Publish a comparison portrait celebrating mutual empathy and community."
+                ]
+            }
+        };
+
+        function expandNovelDetails(novelKey) {
+            const el = document.getElementById('curriculum-detail-drawer');
+            el.classList.remove('hidden');
+
+            const item = novelDetails[novelKey];
+            let stepsHTML = "";
+            item.steps.forEach(step => {
+                stepsHTML += `<li class="flex items-start gap-2 text-xs font-light text-brand-blue-100"><i class="fa-solid fa-square-check text-brand-green-400 mt-1"></i> <span>${step}</span></li>`;
+            });
+
+            el.innerHTML = `
+                <div class="flex justify-between items-start border-b border-brand-purple-800 pb-4 mb-4">
+                    <div>
+                        <span class="text-[9px] bg-brand-green-500 text-brand-green-950 font-bold px-3 py-1 rounded-full uppercase tracking-widest font-display">${item.challenge}</span>
+                        <h4 class="font-display font-bold text-lg text-white mt-2">${item.title}</h4>
+                    </div>
+                    <button onclick="closeNovelDetails()" class="text-brand-blue-200 hover:text-white bg-white/10 p-1.5 rounded-full border border-white/10 shadow-sm">
+                        <i class="fa-solid fa-xmark text-sm"></i>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                    <div class="space-y-2">
+                        <span class="text-[10px] font-bold text-brand-purple-300 uppercase tracking-widest block font-display">Project Description</span>
+                        <p class="text-xs text-brand-blue-100 leading-relaxed font-light">${item.focus}</p>
+                    </div>
+                    <div class="space-y-2">
+                        <span class="text-[10px] font-bold text-brand-green-400 uppercase tracking-widest block font-display">Core Project Tasks</span>
+                        <ul class="space-y-2">
+                            ${stepsHTML}
+                        </ul>
+                    </div>
+                </div>
+            `;
+            el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeNovelDetails() {
+            document.getElementById('curriculum-detail-drawer').classList.add('hidden');
+        }
+
+        let stickyNotes = [
+            { id: 1, author: "Jackson M. (P3)", text: "Our cinematic Dahl script has 12 hyperboles. Making movie trailer scripts is way better than writing worksheets!", style: "violet" },
+            { id: 2, author: "Sofia S. (ESL Partner)", text: "The Frayer tool helped me connect Spanish 'adversidad' to ELA 'adversity.' I love that the model outputs are copyable!", style: "mint" },
+            { id: 3, author: "Mateo's Father", text: "Mateo explained the restorative circle to us during dinner. It's great to see school literature affecting real-life maturity.", style: "slate" },
+            { id: 4, author: "Daniel G.", text: "Stay gold, Ponyboy! The sunset symbols are my favorite literary device of the year.", style: "violet" },
+            { id: 5, author: "Maya T.", text: "Our trailer audio recorded cleanly. Thank you Room 214 for forcing us to speak face-to-face and laugh together!", style: "mint" },
+            { id: 6, author: "District Coordinator", text: "Mrs. Farlee's socratic sentence frames support ESL learners perfectly while maintaining excellent rigor.", style: "slate" }
+        ];
+
+        let selectedColor = 'violet';
+
+        function setStickyColor(colorKey) {
+            selectedColor = colorKey;
+            ['violet', 'mint', 'slate'].forEach(col => {
+                const btn = document.getElementById(`palette-${col}`);
+                btn.classList.remove('border-gray-900', 'scale-105');
+                btn.classList.add('border-transparent');
+            });
+            const active = document.getElementById(`palette-${colorKey}`);
+            active.classList.remove('border-transparent');
+            active.classList.add('border-gray-900', 'scale-105');
+        }
+
+        function drawBoard() {
+            const container = document.getElementById('corkboard-grid');
+            container.innerHTML = '';
+            
+            document.getElementById('board-total').innerText = `${stickyNotes.length} Pinned Notes`;
+
+            stickyNotes.forEach(note => {
+                let colClass = "bg-brand-purple-50/90 border-brand-purple-200 text-brand-purple-950 shadow-brand-purple-100/50";
+                if (note.style === 'mint') colClass = "bg-brand-green-50/90 border-brand-green-200 text-brand-green-950 shadow-brand-green-100/50";
+                if (note.style === 'slate') colClass = "bg-brand-blue-50/90 border-brand-blue-200 text-brand-blue-950 shadow-brand-blue-100/50";
+
+                const card = document.createElement('div');
+                card.className = `p-4 rounded-2xl border shadow-sm relative space-y-3 transition duration-150 hover:shadow-md ${colClass}`;
+                card.innerHTML = `
+                    <button onclick="deleteJoyNote(${note.id})" class="absolute top-2.5 right-2.5 text-gray-400 hover:text-red-500 transition-all">
+                        <i class="fa-solid fa-xmark text-xs"></i>
+                    </button>
+                    <p class="text-[11px] leading-relaxed italic">"${note.text}"</p>
+                    <div class="flex items-center justify-between border-t pt-2 border-current/10">
+                        <span class="text-[9px] font-bold uppercase tracking-wider">— ${note.author}</span>
+                        <i class="fa-solid fa-thumbtack text-[9px]"></i>
+                    </div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function postJoyNote() {
+            const authorIn = document.getElementById('note-author');
+            const textIn = document.getElementById('note-text');
+
+            const author = authorIn.value.trim() || "Anonymous Teammate";
+            const text = textIn.value.trim();
+
+            if (!text) {
+                textIn.classList.add('border-red-500', 'animate-shake');
+                setTimeout(() => textIn.classList.remove('border-red-500', 'animate-shake'), 1500);
+                return;
+            }
+
+            const newSticky = {
+                id: Date.now(),
+                author: author,
+                text: text,
+                style: selectedColor
+            };
+
+            stickyNotes.unshift(newSticky);
+            drawBoard();
+
+            authorIn.value = '';
+            textIn.value = '';
+        }
+
+        function deleteJoyNote(id) {
+            stickyNotes = stickyNotes.filter(n => n.id !== id);
+            drawBoard();
+        }
+
+        function subscribeGuardian(e) {
+            e.preventDefault();
+            const box = document.getElementById('sub-email');
+            if (box.value) {
+                document.getElementById('sub-ok').classList.remove('hidden');
+                box.value = '';
+                setTimeout(() => {
+                    document.getElementById('sub-ok').classList.add('hidden');
+                }, 4000);
+            }
+        }
+    </script>
+</body>
+</html>
